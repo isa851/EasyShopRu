@@ -3,30 +3,6 @@
   padding: 50px 0;
 }
 
-.statistics__burger {
-  position: absolute;
-  left: 20px;
-  top: 365px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  cursor: pointer;
-  z-index: 10;
-  padding: 30px;
-}
-
-.statistics__burger .burger-line {
-  width: 28px;
-  height: 3px;
-  background-color: #581c87;
-  border-radius: 2px;
-  transition: background-color 0.3s ease;
-}
-
-.statistics__burger:hover .burger-line {
-  background-color: #7c3aed;
-}
-
 .statistics__title {
   color: #581c87;
   font-size: 22px;

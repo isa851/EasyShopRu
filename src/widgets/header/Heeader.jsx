@@ -3,10 +3,14 @@ import { SlArrowDown } from "react-icons/sl";
 import { LuEarth } from "react-icons/lu";
 import { MdPlace } from "react-icons/md";
 import "./header.scss";
+import { useTranslation } from "react-i18next";
+import "../../i18n/i18n"; // важно! чтобы i18n инициализировался
+
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [openLanguage, setOpenLanguage] = useState(false);
+  const { t, i18n } = useTranslation();
 
   const toggleOpen = () => {
     setOpen(!open);
@@ -21,11 +25,17 @@ export default function Header() {
   const closeOpen = () => setOpen(false);
   const closeLanguageOpen = () => setOpenLanguage(false);
 
+  // Переключение языка
+  const changeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+    closeLanguageOpen();
+  };
+
   return (
-    <header className="header ">
+    <header className="header">
       <div className="header_nav">
         <a className="header_nav_h1" href="/">EasyShop</a>
-        <h1 className="header_nav_link">Информация</h1>
+        <h1 className="header_nav_link">{t("info")}</h1>
 
         <div className="header_nav_national">
           <div className="dropdown_wrapper">
@@ -34,14 +44,14 @@ export default function Header() {
               className={`header_nav_national_place ${open ? 'active' : ''}`}
             >
               <MdPlace />
-              Кыргызстан
+              {t("Кыргызстан")}
               <SlArrowDown className={`arrow ${open ? 'rotate' : ''}`} />
             </button>
 
             {open && (
               <div className="dropdown show">
-                <button onClick={closeOpen}>Кыргызстан</button>
-                <button onClick={closeOpen}>Россия</button>
+                <button onClick={closeOpen}>{t("Кыргызстан")}</button>
+                <button onClick={closeOpen}>{t("Россия")}</button>
               </div>
             )}
           </div>
@@ -51,14 +61,14 @@ export default function Header() {
               onClick={toggleLanguageOpen}
               className={`header_nav_national_language ${openLanguage ? 'active' : ''}`}
             >
-              <LuEarth /> RUS
+              <LuEarth /> {i18n.language === "ky" ? "KG" : "RUS"}
               <SlArrowDown className={`arrow ${openLanguage ? 'rotate' : ''}`} />
             </button>
 
             {openLanguage && (
               <div className="dropdown show">
-                <button onClick={closeLanguageOpen}>KG</button>
-                <button onClick={closeLanguageOpen}>RUS</button>
+                <button onClick={() => changeLanguage("ky")}>KG</button>
+                <button onClick={() => changeLanguage("ru")}>RUS</button>
               </div>
             )}
           </div>

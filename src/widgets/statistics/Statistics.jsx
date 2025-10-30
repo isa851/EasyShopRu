@@ -6,14 +6,6 @@ import three from "../../shared/iconsStatistics/fluent-mdl2_product-variant.svg"
 const Statistics = () => {
   return (
     <div className="statistics">
-      <div className="statistics__burger">
-        <div className="burger-line"></div>
-        <div className="burger-line"></div>
-        <div className="burger-line"></div>
-      </div>
-
-      
-
       <div className="statistics__title">
         <h1>Статистика пользователей и товаров</h1>
       </div>
